@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+
+./step1/run
+./step2/run
+./step3/run
