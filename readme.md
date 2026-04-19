@@ -9,7 +9,7 @@
 ## Reproduce result
 1. clone this repo
     ```sh
-    git clone ece6745-project3-iris-data-preparation
+    git clone git@github.com:yc2897/ece6745-project3-iris-data-preparation.git
     ```
 2. Run step 1, 2, and 3
     ```sh
