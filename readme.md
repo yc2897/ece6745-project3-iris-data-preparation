@@ -1,5 +1,11 @@
 # ece6745 iris data preparation
 
+● This repo prepares data for an ECE 6745 hardware accelerator that classifies Iris flowers. It has three steps run by ./run:       
+  - Step 1: Train a small 4 → 8 → 3 neural net in PyTorch and save the weights (float32).
+  - Step 2: Redo the forward pass in NumPy floats (float32) to confirm it matches PyTorch.
+  - Step 3: Convert everything (float32) to Q7.8 fixed-point integers and check predictions still match.
+  The final fixed-point weights and test vectors become the golden reference for the C and Verilog versions built later.    
+
 ## Reproduce result
 1. clone this repo
     ```sh
