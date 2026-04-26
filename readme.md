@@ -93,3 +93,15 @@ PASS: Fixed-point matches float predictions exactly.
 
 Switching precision overwrites these files, so if you want both preserved,
 rename the `step3/output/` directory between runs.
+
+## Generate C headers
+
+Convert the JSON outputs into C headers (`weights_<bits>.h` and
+`test_vectors_<bits>.h`) for the C/Verilog testbenches:
+
+```sh
+python3 gen_headers.py --dir 8bits
+```
+
+The bit width is read from `WEIGHT_BITS` in `weights_fixed.json`. Headers are
+written into the same directory by default; use `--out-dir` to redirect.
