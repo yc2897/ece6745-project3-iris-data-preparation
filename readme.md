@@ -60,7 +60,7 @@ fixed-point conversion is applied to the pruned weights.
     cd ece6745-project3-iris-data-preparation
     ```
 
-2. Run all three steps (8-bit default):
+2. Run all four steps (8-bit default):
 
     ```sh
     ./run
