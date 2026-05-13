@@ -1,11 +1,17 @@
 # ece6745 iris data preparation
 
 This repo prepares data for an ECE 6745 hardware accelerator that classifies
-Iris flowers. It has three steps run by `./run`:
+Iris flowers. It runs four steps via `./run`:
 
-- **Step 1:** Train a small 4 → 8 → 3 neural net in PyTorch and save the weights (float32).
-- **Step 2:** Redo the forward pass in NumPy floats (float32) to confirm it matches PyTorch.
-- **Step 3:** Convert everything (float32) to signed fixed-point integers and check predictions still match.
+- **Step 1:**   Train a small 4 → 8 → 3 neural net in PyTorch and save the weights (float32).
+- **Step 1.5:** One-shot magnitude pruning — zero out the smallest weights so the
+                hardware has fewer multiplies. Sweeps sparsity from 0% to 95% in
+                5% steps and picks the highest one that still hits 30/30 on the
+                test set.
+- **Step 2:**   Redo the forward pass in NumPy floats (float32) to confirm it
+                matches PyTorch on the pruned weights.
+- **Step 3:**   Convert everything (float32) to signed fixed-point integers and
+                check predictions still match.
 
 The final fixed-point weights and test vectors become the golden reference
 for the C and Verilog versions built later.
@@ -20,6 +26,30 @@ Step 3 supports two fixed-point formats:
 | `16`               | Q7.8 signed | ±127.996   | 8 | int16 | int32 |
 
 Both achieve 30/30 accuracy on the Iris test set.
+
+## Sparsity (step 1.5)
+
+Step 1.5 applies one-shot global magnitude pruning to the trained weights:
+
+- All weights from `W1` (32) and `W2` (24) — 56 total — are ranked together
+  by absolute value. Biases are not pruned.
+- A sweep runs the float forward pass at sparsity 0.00, 0.05, ..., 0.95.
+- The highest sparsity ratio that keeps **30/30** on the test set is chosen
+  as the final weight set.
+
+Outputs (`step1.5/output/`):
+
+- `weights.json` — pruned `W1`/`W2` (same top-level schema as `step1`),
+  plus a `pruning` metadata block (`ratio`, `threshold`, `nonzero_W1`,
+  `nonzero_W2`, `total_nonzero`, `total_weights`).
+- `test_data.json` — copied through unchanged from `step1`.
+- `sweep.json` — full sparsity/accuracy table. Plot `sparsity` on the x-axis
+  and `accuracy` on the y-axis to see how accuracy drops as more weights are
+  zeroed.
+- `summary.txt` — human-readable summary.
+
+Step 2 and step 3 read from `step1.5/output/` (not `step1/output/`), so the
+fixed-point conversion is applied to the pruned weights.
 
 ## Reproduce result
 
