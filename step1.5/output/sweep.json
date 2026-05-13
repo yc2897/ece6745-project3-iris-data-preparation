@@ -1,0 +1,128 @@
+{
+  "metric": "float_test_accuracy",
+  "method": "magnitude_oneshot_global",
+  "grid_step": 0.05,
+  "chosen_sparsity": 0.45,
+  "sweep": [
+    {
+      "sparsity": 0.0,
+      "correct": 30,
+      "total": 30,
+      "accuracy": 1.0
+    },
+    {
+      "sparsity": 0.05,
+      "correct": 30,
+      "total": 30,
+      "accuracy": 1.0
+    },
+    {
+      "sparsity": 0.1,
+      "correct": 30,
+      "total": 30,
+      "accuracy": 1.0
+    },
+    {
+      "sparsity": 0.15,
+      "correct": 30,
+      "total": 30,
+      "accuracy": 1.0
+    },
+    {
+      "sparsity": 0.2,
+      "correct": 30,
+      "total": 30,
+      "accuracy": 1.0
+    },
+    {
+      "sparsity": 0.25,
+      "correct": 30,
+      "total": 30,
+      "accuracy": 1.0
+    },
+    {
+      "sparsity": 0.3,
+      "correct": 30,
+      "total": 30,
+      "accuracy": 1.0
+    },
+    {
+      "sparsity": 0.35,
+      "correct": 29,
+      "total": 30,
+      "accuracy": 0.9666666666666667
+    },
+    {
+      "sparsity": 0.4,
+      "correct": 29,
+      "total": 30,
+      "accuracy": 0.9666666666666667
+    },
+    {
+      "sparsity": 0.45,
+      "correct": 30,
+      "total": 30,
+      "accuracy": 1.0
+    },
+    {
+      "sparsity": 0.5,
+      "correct": 19,
+      "total": 30,
+      "accuracy": 0.6333333333333333
+    },
+    {
+      "sparsity": 0.55,
+      "correct": 20,
+      "total": 30,
+      "accuracy": 0.6666666666666666
+    },
+    {
+      "sparsity": 0.6,
+      "correct": 18,
+      "total": 30,
+      "accuracy": 0.6
+    },
+    {
+      "sparsity": 0.65,
+      "correct": 17,
+      "total": 30,
+      "accuracy": 0.5666666666666667
+    },
+    {
+      "sparsity": 0.7,
+      "correct": 16,
+      "total": 30,
+      "accuracy": 0.5333333333333333
+    },
+    {
+      "sparsity": 0.75,
+      "correct": 16,
+      "total": 30,
+      "accuracy": 0.5333333333333333
+    },
+    {
+      "sparsity": 0.8,
+      "correct": 17,
+      "total": 30,
+      "accuracy": 0.5666666666666667
+    },
+    {
+      "sparsity": 0.85,
+      "correct": 19,
+      "total": 30,
+      "accuracy": 0.6333333333333333
+    },
+    {
+      "sparsity": 0.9,
+      "correct": 9,
+      "total": 30,
+      "accuracy": 0.3
+    },
+    {
+      "sparsity": 0.95,
+      "correct": 9,
+      "total": 30,
+      "accuracy": 0.3
+    }
+  ]
+}

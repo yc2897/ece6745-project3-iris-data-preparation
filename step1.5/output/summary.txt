@@ -1,0 +1,40 @@
+============================================================
+ step1.5: One-Shot Magnitude Pruning
+============================================================
+ timestamp                = 2026-05-13 03:28:24
+ method                   = magnitude_oneshot
+ granularity              = global
+ gate_metric              = float_test_accuracy
+ reads from               = step1/output/
+ sweep_grid_step          = 0.05
+ chosen_sparsity          = 0.45
+ threshold                = 0.569664
+ nonzero_W1               = 19/32
+ nonzero_W2               = 12/24
+ total_nonzero            = 31/56
+ outputs                  = weights.json, test_data.json, sweep.json
+
+ sweep (sparsity -> accuracy):
+    0.00  30/30  1.0000
+    0.05  30/30  1.0000
+    0.10  30/30  1.0000
+    0.15  30/30  1.0000
+    0.20  30/30  1.0000
+    0.25  30/30  1.0000
+    0.30  30/30  1.0000
+    0.35  29/30  0.9667
+    0.40  29/30  0.9667
+    0.45  30/30  1.0000  <- chosen
+    0.50  19/30  0.6333
+    0.55  20/30  0.6667
+    0.60  18/30  0.6000
+    0.65  17/30  0.5667
+    0.70  16/30  0.5333
+    0.75  16/30  0.5333
+    0.80  17/30  0.5667
+    0.85  19/30  0.6333
+    0.90   9/30  0.3000
+    0.95   9/30  0.3000
+
+ STATUS = PASS
+
